@@ -72,6 +72,7 @@ def footer(rel_path: str) -> str:
         "\n\n---\n"
         f"※この文書は[EICU-manualリポジトリ]({REPO_BLOB_BASE}{rel_path})"
         "から自動生成された最新版です。"
+        "この文書に基づくAIの回答は要約であり、公式見解・医療アドバイスではありません。"
     )
 
 
@@ -96,7 +97,7 @@ def main() -> int:
             print(f"⚠️ ソースが見つかりません: {rel}", file=sys.stderr)
             return 1
         generated = clean(src.read_text(encoding="utf-8")) + footer(rel) + "\n"
-        dest = out_dir / src.name
+        dest = out_dir / entry.get("name", src.name)
         current = dest.read_text(encoding="utf-8") if dest.is_file() else None
         if args.check:
             if current != generated:
