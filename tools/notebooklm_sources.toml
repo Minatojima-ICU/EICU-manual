@@ -1,0 +1,29 @@
+# NotebookLMに登録するソースの構成一覧
+# 追加・除外・並び順の変更は、このファイルの書き換えだけで対応できます。
+# 生成先: for_notebooklm/<元のファイル名>.md
+
+output_dir = "for_notebooklm"
+
+[[source]]
+path = "manual/EICU_manual_for_doc.md"
+
+[[source]]
+path = "manual/EICU_manual_for_night_shift.md"
+
+[[source]]
+path = "manual/1W_manual_for_doc.md"
+
+[[source]]
+path = "RRS/RRS_manual_for_doc.md"
+
+[[source]]
+path = "education/for_students/med_student_doc.md"
+
+[[source]]
+path = "education/for_fellows/education_for_2nd_fellows.md"
+
+[[source]]
+path = "education/for_fellows/education_for_3rd_fellows.md"
+
+[[source]]
+path = "education/recommended_books_for_ICU_trainee/recommended_books_for_ICU_trainee.md"

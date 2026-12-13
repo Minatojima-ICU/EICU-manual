@@ -1,0 +1,36 @@
+name: Build NotebookLM sources
+
+# マニュアルのソースが更新されたら、for_notebooklm/ を自動再生成してコミットする
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'manual/**'
+      - 'RRS/**'
+      - 'education/**'
+      - 'tools/**'
+      - '.github/workflows/notebooklm-build.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/build_notebooklm.py
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain for_notebooklm/)" ]; then
+            git add for_notebooklm/
+            git commit -m "chore(notebooklm): 生成物の自動更新"
+            git push
+          else
+            echo "変更なし"
+          fi
