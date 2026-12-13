@@ -1,1 +1,7 @@
 /etc
+
+# NotebookLM登録用の生成ファイル（tools/build_notebooklm.pyで自動生成。Gitに載せない）
+for_notebooklm/
+
+# NotebookLM運用の社内手順書（手元のファイル。Gitに載せない）
+NOTEBOOKLM.md

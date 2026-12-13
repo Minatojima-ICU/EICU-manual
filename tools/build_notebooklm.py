@@ -103,7 +103,12 @@ def main() -> int:
                 stale.append(str(dest.relative_to(ROOT)))
         else:
             dest.write_text(generated, encoding="utf-8")
-            print(f"生成: {dest.relative_to(ROOT)}")
+            if current is None:
+                print(f"新規生成: {dest.relative_to(ROOT)}")
+            elif current == generated:
+                print(f"変更なし: {dest.relative_to(ROOT)}")
+            else:
+                print(f"更新: {dest.relative_to(ROOT)}  ← NotebookLMで再登録")
 
     if args.check:
         if stale:
