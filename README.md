@@ -8,8 +8,4 @@
 1. [教育コンテンツ](education/EICU_education.md)
 
 ## EICUノート（NotebookLM）
-AIへの質疑応答はこちら（旧myGPTsは終了しました）。
 https://notebook.google.com/notebook/f8b566dd-c5ea-43f7-82dd-52fc6648bd4c
-
-- 生成ツールの構成（公開ファイルの一覧）: [tools/notebooklm_sources.toml](tools/notebooklm_sources.toml)
-- 旧myGPTs用のまとめ: [archive/for_myGPTs/](archive/for_myGPTs/)
