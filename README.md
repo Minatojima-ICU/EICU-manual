@@ -9,3 +9,4 @@
 
 ## EICUノート（NotebookLM）
 https://notebook.google.com/notebook/f8b566dd-c5ea-43f7-82dd-52fc6648bd4c
+※AIの回答は公式見解ではありません。チャットに患者・個人情報を入力しないでください。
